@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIVIC PULSE Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>◈ CIVIC PULSE</h2>
+    <p>Infrastructure Intelligence</p>
+
+    <nav>
+        <a href="/" class="active">Dashboard</a>
+        <a href="/">Risk Map</a>
+        <a href="/">Report an Issue</a>
+        <a href="/">Domino Analysis</a>
+        <a href="/">AI Predictions</a>
+    </nav>
+</div>
+
+<main class="main">
+
+    <header>
+        <div>
+            <h1>Infrastructure Overview</h1>
+            <p>Predict problems. Prevent infrastructure failures.</p>
+        </div>
+        <span class="status">● System Online</span>
+    </header>
+
+    <section class="stats">
+
+        <div class="card">
+            <p>Reported Issues</p>
+            <h2 th:text="${reportedIssues}">24</h2>
+        </div>
+
+        <div class="card">
+            <p>High Risk Areas</p>
+            <h2 class="red" th:text="${highRiskAreas}">5</h2>
+        </div>
+
+        <div class="card">
+            <p>Environmental Health</p>
+            <h2 class="green">
+                <span th:text="${environmentHealth}">78</span>%
+            </h2>
+        </div>
+
+        <div class="card">
+            <p>Predicted Risks</p>
+            <h2 class="yellow" th:text="${predictedRisks}">8</h2>
+        </div>
+
+    </section>
+
+    <section class="panel">
+        <h2>Infrastructure Risk Map</h2>
+        <div class="map">
+            <span>📍</span>
+            <h3>Area Risk Visualization</h3>
+            <p>Interactive map integration coming soon.</p>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Infrastructure Domino Effect</h2>
+        <p>Understand how one problem can create connected risks.</p>
+
+        <div class="chain">
+            <div>Heavy Rainfall</div>
+            <span>→</span>
+            <div>Drainage Blockage</div>
+            <span>→</span>
+            <div>Waterlogging</div>
+            <span>→</span>
+            <div>Road Damage Risk</div>
+        </div>
+
+        <button onclick="analyseDomino()">
+            Analyse Domino Effect
+        </button>
+
+        <p id="result"></p>
+    </section>
+
+</main>
+
+<script>
+    function analyseDomino() {
+        document.getElementById("result").innerText =
+            "Demo analysis: Drainage blockage and heavy rainfall " +
+            "may increase waterlogging risk. Inspect drainage systems.";
+    }
+</script>
+
+</body>
+</html>
