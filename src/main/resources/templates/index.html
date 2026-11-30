@@ -1,12 +1,60 @@
 
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CIVIC PULSE Dashboard</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        main section {
+            scroll-margin-top: 25px;
+        }
+
+        .report-form {
+            display: grid;
+            gap: 12px;
+            max-width: 600px;
+        }
+
+        .report-form input,
+        .report-form textarea,
+        .report-form select {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font: inherit;
+        }
+
+        .report-form button,
+        .action-button {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: #176b45;
+            color: white;
+            font: inherit;
+        }
+
+        .feedback {
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .demo-alert {
+            border-left: 5px solid #d62828;
+            padding: 12px;
+            background: #fff0f0;
+        }
+    </style>
 </head>
+
 <body>
 
 <div class="sidebar">
@@ -14,52 +62,57 @@
     <p>Infrastructure Intelligence</p>
 
     <nav>
-        <a href="/" class="active">Dashboard</a>
-        <a href="/">Risk Map</a>
-        <a href="/">Report an Issue</a>
-        <a href="/">Domino Analysis</a>
-        <a href="/">AI Predictions</a>
+        <a href="#dashboard" class="active">Dashboard</a>
+        <a href="#risk-map">Risk Map</a>
+        <a href="#report-issue">Report an Issue</a>
+        <a href="#domino-analysis">Domino Analysis</a>
+        <a href="#ai-predictions">AI Predictions</a>
     </nav>
 </div>
 
 <main class="main">
 
-    <header>
-        <div>
-            <h1>Infrastructure Overview</h1>
-            <p>Predict problems. Prevent infrastructure failures.</p>
-        </div>
-        <span class="status">● System Online</span>
-    </header>
+    <!-- DASHBOARD -->
+    <section id="dashboard">
+        <header>
+            <div>
+                <h1>Infrastructure Overview</h1>
+                <p>Predict problems. Prevent infrastructure failures.</p>
+            </div>
+            <span class="status">● System Online</span>
+        </header>
 
-    <section class="stats">
+        <section class="stats">
 
-        <div class="card">
-            <p>Reported Issues</p>
-            <h2 th:text="${reportedIssues}">24</h2>
-        </div>
+            <div class="card">
+                <p>Reported Issues</p>
+                <h2 th:text="${reportedIssues}">24</h2>
+            </div>
 
-        <div class="card">
-            <p>High Risk Areas</p>
-            <h2 class="red" th:text="${highRiskAreas}">5</h2>
-        </div>
+            <div class="card">
+                <p>High Risk Areas</p>
+                <h2 class="red" th:text="${highRiskAreas}">5</h2>
+            </div>
 
-        <div class="card">
-            <p>Environmental Health</p>
-            <h2 class="green">
-                <span th:text="${environmentHealth}">78</span>%
-            </h2>
-        </div>
+            <div class="card">
+                <p>Environmental Health</p>
+                <h2 class="green">
+                    <span th:text="${environmentHealth}">78</span>%
+                </h2>
+            </div>
 
-        <div class="card">
-            <p>Predicted Risks</p>
-            <h2 class="yellow" th:text="${predictedRisks}">8</h2>
-        </div>
+            <div class="card">
+                <p>Predicted Risks</p>
+                <h2 class="yellow" th:text="${predictedRisks}">8</h2>
+            </div>
 
+        </section>
     </section>
 
-    <section class="panel">
+    <!-- RISK MAP -->
+    <section class="panel" id="risk-map">
         <h2>Infrastructure Risk Map</h2>
+
         <div class="map">
             <span>📍</span>
             <h3>Area Risk Visualization</h3>
@@ -67,8 +120,46 @@
         </div>
     </section>
 
-    <section class="panel">
+    <!-- REPORT AN ISSUE -->
+    <section class="panel" id="report-issue">
+        <h2>Report an Infrastructure Issue</h2>
+        <p>Submit an issue for review by the CIVIC-PULSE system.</p>
+
+        <form id="reportForm" class="report-form">
+
+            <label for="category">Issue Category</label>
+            <select id="category" required>
+                <option value="">Select category</option>
+                <option value="Road Damage">Road Damage</option>
+                <option value="Waterlogging">Waterlogging</option>
+                <option value="Drainage Blockage">Drainage Blockage</option>
+                <option value="Heavy Rainfall">Heavy Rainfall</option>
+                <option value="Infrastructure Damage">Infrastructure Damage</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="description">Description</label>
+            <textarea id="description"
+                      rows="4"
+                      placeholder="Describe the issue..."
+                      required></textarea>
+
+            <label for="location">Location</label>
+            <input type="text"
+                   id="location"
+                   placeholder="Enter area or location"
+                   required>
+
+            <button type="submit">Submit Report</button>
+        </form>
+
+        <p id="reportMessage" class="feedback" role="status"></p>
+    </section>
+
+    <!-- DOMINO ANALYSIS -->
+    <section class="panel" id="domino-analysis">
         <h2>Infrastructure Domino Effect</h2>
+
         <p>Understand how one problem can create connected risks.</p>
 
         <div class="chain">
@@ -81,21 +172,103 @@
             <div>Road Damage Risk</div>
         </div>
 
-        <button onclick="analyseDomino()">
+        <button class="action-button" onclick="analyseDomino()">
             Analyse Domino Effect
         </button>
 
         <p id="result"></p>
     </section>
 
+    <!-- AI PREDICTIONS -->
+    <section class="panel" id="ai-predictions">
+        <h2>AI Risk Predictions</h2>
+
+        <p>
+            This section will display risk predictions after
+            prediction logic is developed and tested.
+        </p>
+
+        <div class="demo-alert">
+            <h3>Prototype Risk Status</h3>
+            <p>Prediction engine is currently under development.</p>
+            <p>Reports require review before any alert is confirmed.</p>
+        </div>
+    </section>
+
 </main>
 
 <script>
+
+    // REPORT SUBMISSION
+    document.getElementById("reportForm")
+        .addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const report = {
+            category: document.getElementById("category").value,
+            description: document.getElementById("description").value,
+            location: document.getElementById("location").value
+        };
+
+        const message = document.getElementById("reportMessage");
+
+        message.textContent = "Submitting report...";
+
+        try {
+            const response = await fetch("/api/reports", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(report)
+            });
+
+            if (!response.ok) {
+                throw new Error("Report submission failed");
+            }
+
+            const savedReport = await response.json();
+
+            message.textContent =
+                "Report submitted successfully! Status: " +
+                savedReport.status +
+                ". It is pending review.";
+
+            this.reset();
+
+        } catch (error) {
+            message.textContent =
+                "Unable to submit report. Please try again.";
+            console.error(error);
+        }
+    });
+
+
+    // DOMINO ANALYSIS DEMO
     function analyseDomino() {
+
         document.getElementById("result").innerText =
-            "Demo analysis: Drainage blockage and heavy rainfall " +
-            "may increase waterlogging risk. Inspect drainage systems.";
+            "Demo analysis: Heavy rainfall may increase drainage " +
+            "blockage and waterlogging risks. Inspection is recommended.";
     }
+
+
+    // SIDEBAR ACTIVE LINK
+    const navigationLinks = document.querySelectorAll(".sidebar nav a");
+
+    navigationLinks.forEach(function(link) {
+
+        link.addEventListener("click", function() {
+
+            navigationLinks.forEach(function(item) {
+                item.classList.remove("active");
+            });
+
+            this.classList.add("active");
+        });
+    });
+
 </script>
 
 </body>
