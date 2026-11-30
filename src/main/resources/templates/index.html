@@ -5,14 +5,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CIVIC PULSE Dashboard</title>
+
+    <title>CIVIC PULSE | Infrastructure Intelligence</title>
+
     <link rel="stylesheet" th:href="@{/css/style.css}">
+
     <style>
         html {
             scroll-behavior: smooth;
         }
 
-        main section {
+        body {
+            margin: 0;
+        }
+
+        .sidebar nav a {
+            display: block;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .sidebar nav a.active {
+            background-color: #176b45;
+            color: white;
+        }
+
+        .main {
+            min-height: 100vh;
+        }
+
+        .main section[id] {
             scroll-margin-top: 25px;
         }
 
@@ -25,6 +47,8 @@
         .report-form input,
         .report-form textarea,
         .report-form select {
+            width: 100%;
+            box-sizing: border-box;
             padding: 12px;
             border: 1px solid #ccc;
             border-radius: 6px;
@@ -52,35 +76,74 @@
             padding: 12px;
             background: #fff0f0;
         }
+
+        .panel {
+            margin-bottom: 25px;
+        }
     </style>
 </head>
 
 <body>
 
+<!-- SIDEBAR -->
+
 <div class="sidebar">
+
     <h2>◈ CIVIC PULSE</h2>
+
     <p>Infrastructure Intelligence</p>
 
-    <nav>
-        <a href="#dashboard" class="active">Dashboard</a>
-        <a href="#risk-map">Risk Map</a>
-        <a href="#report-issue">Report an Issue</a>
-        <a href="#domino-analysis">Domino Analysis</a>
-        <a href="#ai-predictions">AI Predictions</a>
+    <nav id="sidebarNavigation">
+
+        <a href="#dashboard" class="active">
+            Dashboard
+        </a>
+
+        <a href="#risk-map">
+            Risk Map
+        </a>
+
+        <a href="#report-issue">
+            Report an Issue
+        </a>
+
+        <a href="#domino-analysis">
+            Domino Analysis
+        </a>
+
+        <a href="#ai-predictions">
+            AI Predictions
+        </a>
+
     </nav>
+
 </div>
+
+
+<!-- MAIN CONTENT -->
 
 <main class="main">
 
     <!-- DASHBOARD -->
+
     <section id="dashboard">
+
         <header>
+
             <div>
                 <h1>Infrastructure Overview</h1>
-                <p>Predict problems. Prevent infrastructure failures.</p>
+
+                <p>
+                    Predict problems. Prevent infrastructure failures.
+                </p>
             </div>
-            <span class="status">● System Online</span>
+
+            <span class="status">
+                ● System Online
+            </span>
+
         </header>
+
 
         <section class="stats">
 
@@ -96,6 +159,7 @@
 
             <div class="card">
                 <p>Environmental Health</p>
+
                 <h2 class="green">
                     <span th:text="${environmentHealth}">78</span>%
                 </h2>
@@ -107,121 +171,251 @@
             </div>
 
         </section>
+
     </section>
 
+
     <!-- RISK MAP -->
+
     <section class="panel" id="risk-map">
+
         <h2>Infrastructure Risk Map</h2>
 
         <div class="map">
+
             <span>📍</span>
+
             <h3>Area Risk Visualization</h3>
-            <p>Interactive map integration coming soon.</p>
+
+            <p>
+                Interactive map integration coming soon.
+            </p>
+
         </div>
+
     </section>
 
+
     <!-- REPORT AN ISSUE -->
+
     <section class="panel" id="report-issue">
+
         <h2>Report an Infrastructure Issue</h2>
-        <p>Submit an issue for review by the CIVIC-PULSE system.</p>
+
+        <p>
+            Submit an issue for review by the CIVIC-PULSE system.
+        </p>
+
 
         <form id="reportForm" class="report-form">
 
-            <label for="category">Issue Category</label>
+            <label for="category">
+                Issue Category
+            </label>
+
             <select id="category" required>
+
                 <option value="">Select category</option>
-                <option value="Road Damage">Road Damage</option>
-                <option value="Waterlogging">Waterlogging</option>
-                <option value="Drainage Blockage">Drainage Blockage</option>
-                <option value="Heavy Rainfall">Heavy Rainfall</option>
-                <option value="Infrastructure Damage">Infrastructure Damage</option>
-                <option value="Other">Other</option>
+
+                <option value="Road Damage">
+                    Road Damage
+                </option>
+
+                <option value="Waterlogging">
+                    Waterlogging
+                </option>
+
+                <option value="Drainage Blockage">
+                    Drainage Blockage
+                </option>
+
+                <option value="Heavy Rainfall">
+                    Heavy Rainfall
+                </option>
+
+                <option value="Infrastructure Damage">
+                    Infrastructure Damage
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
             </select>
 
-            <label for="description">Description</label>
-            <textarea id="description"
-                      rows="4"
-                      placeholder="Describe the issue..."
-                      required></textarea>
 
-            <label for="location">Location</label>
-            <input type="text"
-                   id="location"
-                   placeholder="Enter area or location"
-                   required>
+            <label for="description">
+                Description
+            </label>
 
-            <button type="submit">Submit Report</button>
+            <textarea
+                id="description"
+                rows="4"
+                placeholder="Describe the issue..."
+                required></textarea>
+
+
+            <label for="location">
+                Location
+            </label>
+
+            <input
+                type="text"
+                id="location"
+                placeholder="Enter area or location"
+                required>
+
+
+            <button type="submit">
+                Submit Report
+            </button>
+
         </form>
 
-        <p id="reportMessage" class="feedback" role="status"></p>
+
+        <p
+            id="reportMessage"
+            class="feedback"
+            role="status">
+        </p>
+
     </section>
+
 
     <!-- DOMINO ANALYSIS -->
+
     <section class="panel" id="domino-analysis">
+
         <h2>Infrastructure Domino Effect</h2>
 
-        <p>Understand how one problem can create connected risks.</p>
+        <p>
+            Understand how one problem can create connected risks.
+        </p>
+
 
         <div class="chain">
+
             <div>Heavy Rainfall</div>
+
             <span>→</span>
+
             <div>Drainage Blockage</div>
+
             <span>→</span>
+
             <div>Waterlogging</div>
+
             <span>→</span>
+
             <div>Road Damage Risk</div>
+
         </div>
 
-        <button class="action-button" onclick="analyseDomino()">
+
+        <button
+            class="action-button"
+            type="button"
+            onclick="analyseDomino()">
+
             Analyse Domino Effect
+
         </button>
 
+
         <p id="result"></p>
+
     </section>
 
+
     <!-- AI PREDICTIONS -->
+
     <section class="panel" id="ai-predictions">
+
         <h2>AI Risk Predictions</h2>
 
         <p>
-            This section will display risk predictions after
-            prediction logic is developed and tested.
+            This section will display risk predictions
+            after prediction logic is developed.
         </p>
 
+
         <div class="demo-alert">
+
             <h3>Prototype Risk Status</h3>
-            <p>Prediction engine is currently under development.</p>
-            <p>Reports require review before any alert is confirmed.</p>
+
+            <p>
+                Prediction engine is currently under development.
+            </p>
+
+            <p>
+                Reports require review before any alert is confirmed.
+            </p>
+
         </div>
+
     </section>
 
 </main>
 
+
+<!-- JAVASCRIPT -->
+
 <script>
 
+    // SIDEBAR NAVIGATION
+
+    const navigationLinks =
+        document.querySelectorAll("#sidebarNavigation a");
+
+    navigationLinks.forEach(function(link) {
+
+        link.addEventListener("click", function() {
+
+            navigationLinks.forEach(function(item) {
+                item.classList.remove("active");
+            });
+
+            this.classList.add("active");
+
+        });
+
+    });
+
+
     // REPORT SUBMISSION
+
     document.getElementById("reportForm")
         .addEventListener("submit", async function(event) {
 
         event.preventDefault();
 
         const report = {
+
             category: document.getElementById("category").value,
+
             description: document.getElementById("description").value,
+
             location: document.getElementById("location").value
+
         };
 
-        const message = document.getElementById("reportMessage");
+        const message =
+            document.getElementById("reportMessage");
 
         message.textContent = "Submitting report...";
 
         try {
+
             const response = await fetch("/api/reports", {
+
                 method: "POST",
+
                 headers: {
                     "Content-Type": "application/json"
                 },
+
                 body: JSON.stringify(report)
+
             });
 
             if (!response.ok) {
@@ -233,41 +427,32 @@
             message.textContent =
                 "Report submitted successfully! Status: " +
                 savedReport.status +
-                ". It is pending review.";
+                ". Your report is pending review.";
 
             this.reset();
 
         } catch (error) {
+
             message.textContent =
                 "Unable to submit report. Please try again.";
+
             console.error(error);
+
         }
+
     });
 
 
-    // DOMINO ANALYSIS DEMO
+    // DOMINO ANALYSIS
+
     function analyseDomino() {
 
         document.getElementById("result").innerText =
+
             "Demo analysis: Heavy rainfall may increase drainage " +
             "blockage and waterlogging risks. Inspection is recommended.";
+
     }
-
-
-    // SIDEBAR ACTIVE LINK
-    const navigationLinks = document.querySelectorAll(".sidebar nav a");
-
-    navigationLinks.forEach(function(link) {
-
-        link.addEventListener("click", function() {
-
-            navigationLinks.forEach(function(item) {
-                item.classList.remove("active");
-            });
-
-            this.classList.add("active");
-        });
-    });
 
 </script>
 
