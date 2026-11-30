@@ -18,9 +18,7 @@
     <version>1.0.0</version>
 
     <name>CIVIC PULSE</name>
-    <description>
-        AI Powered Environmental and Infrastructure Risk Prediction Platform
-    </description>
+    <description>Environmental and Infrastructure Risk Platform</description>
 
     <properties>
         <java.version>21</java.version>
@@ -28,16 +26,36 @@
 
     <dependencies>
 
-        <!-- Spring Boot Web -->
+        <!-- Web application -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
-        <!-- Thymeleaf Frontend -->
+        <!-- Frontend -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-thymeleaf</artifactId>
+        </dependency>
+
+        <!-- Database support -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!-- PostgreSQL for deployment -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- H2 for local development -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
         </dependency>
 
         <!-- Validation -->
